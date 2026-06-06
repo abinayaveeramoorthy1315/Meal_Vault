@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MealVault — Explore World Cuisine</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="logo">Meal<span>Vault</span></div>
+    <span class="header-tagline">Powered by TheMealDB</span>
+    <button id="themeBtn">🌙</button>
+  </header>
+🍽 
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">🍽 World Cuisine Explorer</p>
+      <h1>
+   Explore, Cook &
+   <em>Enjoy</em>
+</h1>
+
+<p>
+   Your ultimate recipe companion for discovering
+   meals from different cultures and cuisines.
+</p>
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search a meal… e.g. Biryani, Sushi"
+          autocomplete="off"
+        />
+        <button id="searchBtn">Search</button>
+            <button id="voiceBtn">
+        🎤
+    </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FILTER TABS ==================== -->
+  <div class="filters-section">
+    <div class="filters-row" id="filterTabs">
+      <button class="filter-btn active" data-mode="random">🎲 Random</button>
+      <button class="filter-btn" data-mode="categories">📋 Categories</button>
+      <button class="filter-btn" data-mode="areas">🌍 By Area</button>
+      <button class="filter-btn" data-mode="letter">🔤 By Letter</button>
+    </div>
+    <!-- Letter buttons rendered by JS -->
+    <div class="letter-filter" id="letterFilter" style="display:none;"></div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <div id="contentArea"></div>
+  </main>
+
+  <!-- ==================== MEAL DETAIL MODAL ==================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+
+      <!-- Modal Hero Image -->
+      <div class="modal-hero">
+        <img id="modalImg" src="" alt="Meal Image" />
+        <div class="modal-hero-overlay"></div>
+        <button class="modal-close" id="modalClose">✕</button>
+        <div class="modal-hero-info">
+          <h2 id="modalTitle"></h2>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="modal-grid">
+
+          <!-- Left: Ingredients -->
+          <div>
+            <div class="modal-section-title">
+              <span class="dot-accent"></span>
+              Ingredients &amp; Measures
+            </div>
+            <ul class="ingredient-list" id="modalIngredients"></ul>
+          </div>
+
+          <!-- Right: Instructions -->
+          <div>
+            <div class="modal-section-title">
+              <span class="dot-accent"></span>
+              Instructions
+            </div>
+            <p class="instructions-text" id="modalInstructions"></p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
